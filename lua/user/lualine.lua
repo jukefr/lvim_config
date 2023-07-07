@@ -20,8 +20,8 @@ if lvim.colorscheme == "darkplus" then
   lvim.builtin.lualine.sections.lualine_b = { branch }
 end
 
-if lvim.colorscheme == "primer_dark" then
-  lvim.builtin.lualine.options.theme = "primer_dark"
+if lvim.colorscheme == "dracula" then
+  lvim.builtin.lualine.options.theme = "dracula"
 
   local diagnostics = {
     "diagnostics",

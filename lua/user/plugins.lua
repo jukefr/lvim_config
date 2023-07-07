@@ -127,4 +127,5 @@ lvim.plugins = {
   -- "rmagatti/session-lens"
   -- "christianchiarulli/nvim-ts-rainbow",
   -- "karb94/neoscroll.nvim",
+  "Mofiqul/dracula.nvim"
 }
