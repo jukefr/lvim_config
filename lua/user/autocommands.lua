@@ -67,8 +67,11 @@ vim.api.nvim_create_autocmd({ "BufEnter" }, {
     local get_project_dir = function()
       local cwd = vim.fn.getcwd()
       local project_dir = vim.split(cwd, "/")
-      local project_name = project_dir[#project_dir]
-      return project_name
+      local result = ""
+      for i = #project_dir - 1, #project_dir do
+        result = result .. "/" .. project_dir[i]
+      end
+      return "lvim " .. result
     end
     vim.opt.titlestring = get_project_dir()
   end,

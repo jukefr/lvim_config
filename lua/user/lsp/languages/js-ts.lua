@@ -32,19 +32,35 @@ require("typescript").setup {
 -- Set a formatter.
 local formatters = require "lvim.lsp.null-ls.formatters"
 formatters.setup {
-  { command = "prettier", filetypes = { "javascript", "typescript", "javascriptreact", "typescriptreact", "css" } },
+  { command = "eslint_d", filetypes = { "javascript", "typescript", "javascriptreact", "typescriptreact", "css" } },
 }
 
 local mason_path = vim.fn.glob(vim.fn.stdpath "data" .. "/mason/")
+local debugger_path = os.getenv "LUNARVIM_RUNTIME_DIR" .. "/site/pack/lazy/opt/vscode-js-debug"
 require("dap-vscode-js").setup {
   -- node_path = "node", -- Path of node executable. Defaults to $NODE_PATH, and then "node"
-  debugger_path = mason_path .. "packages/js-debug-adapter", -- Path to vscode-js-debug installation.
+  -- debugger_path = mason_path .. "packages/js-debug-adapter", -- Path to vscode-js-debug installation.
+  debugger_path = debugger_path,
   -- debugger_cmd = { "js-debug-adapter" }, -- Command to use to launch the debug server. Takes precedence over `node_path` and `debugger_path`.
   adapters = { "pwa-node", "pwa-chrome", "pwa-msedge", "node-terminal", "pwa-extensionHost" }, -- which adapters to register in nvim-dap
 }
 
 for _, language in ipairs { "typescript", "javascript" } do
   require("dap").configurations[language] = {
+    {
+      type = "pwa-node",
+      request = "launch",
+      name = "Launch file",
+      program = "${file}",
+      cwd = "${workspaceFolder}",
+    },
+    {
+      type = "pwa-node",
+      request = "attach",
+      name = "Attach",
+      processId = require("dap.utils").pick_process,
+      cwd = "${workspaceFolder}",
+    },
     {
       type = "pwa-node",
       request = "launch",
@@ -60,6 +76,56 @@ for _, language in ipairs { "typescript", "javascript" } do
       console = "integratedTerminal",
       internalConsoleOptions = "neverOpen",
     },
+    {
+      type = "pwa-node",
+      name = "Next Dev",
+      request = "launch",
+      runtimeExecutable = "node",
+      runtimeArgs = {
+        "./node_modules/next/dist/bin/next",
+        "dev",
+      },
+      rootPath = "${workspaceFolder}",
+      cwd = "${workspaceFolder}",
+      console = "integratedTerminal",
+      internalConsoleOptions = "neverOpen",
+    },
+  }
+end
+
+for _, language in ipairs { "typescriptreact", "javascriptreact" } do
+  require("dap").configurations[language] = {
+    {
+      type = "pwa-node",
+      name = "Next Dev",
+      request = "launch",
+      runtimeExecutable = "node",
+      runtimeArgs = {
+        "./node_modules/next/dist/bin/next",
+        "dev",
+      },
+      rootPath = "${workspaceFolder}",
+      cwd = "${workspaceFolder}",
+      console = "integratedTerminal",
+      internalConsoleOptions = "neverOpen",
+    },
+    {
+      type = "pwa-chrome",
+      name = "Attach - Remote Debugging",
+      request = "attach",
+      program = "${file}",
+      cwd = vim.fn.getcwd(),
+      sourceMaps = true,
+      protocol = "inspector",
+      port = 9222,
+      webRoot = "${workspaceFolder}",
+    },
+    {
+      type = "pwa-chrome",
+      name = "Launch Chrome",
+      request = "launch",
+      url = "http://localhost:3000",
+    },
   }
 end
 
@@ -68,3 +134,14 @@ end
 -- linters.setup({
 --   { command = "eslint", filetypes = { "javascript", "typescript" } },
 -- })
+local linters = require "lvim.lsp.null-ls.linters"
+linters.setup {
+  { command = "eslint_d", filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "vue" } },
+}
+
+local code_actions = require "lvim.lsp.null-ls.code_actions"
+code_actions.setup {
+  {
+    name = "eslint_d",
+  },
+}

@@ -72,6 +72,9 @@ lvim.plugins = {
           enabled = true,
           name = "crates.nvim",
         },
+        popup = {
+          border = "rounded",
+        },
       }
     end,
   },
@@ -127,5 +130,22 @@ lvim.plugins = {
   -- "rmagatti/session-lens"
   -- "christianchiarulli/nvim-ts-rainbow",
   -- "karb94/neoscroll.nvim",
-  "Mofiqul/dracula.nvim"
+  "Mofiqul/dracula.nvim",
+  "christoomey/vim-tmux-navigator",
+  {
+    "microsoft/vscode-js-debug",
+    lazy = true,
+    build = "npm install --legacy-peer-deps && npx gulp vsDebugServerBundle && mv dist out",
+    version = "v1.*",
+  },
+  {
+    "folke/trouble.nvim",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+  },
+  {
+    "RaafatTurki/hex.nvim",
+    config = function()
+      require("hex").setup()
+    end,
+  },
 }

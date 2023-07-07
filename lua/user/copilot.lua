@@ -15,7 +15,7 @@ copilot.setup {
   },
   suggestion = {
     enabled = true,
-    auto_trigger = true,
+    -- auto_trigger = true,
     keymap = {
       accept = "<c-l>",
       next = "<c-j>",
@@ -36,5 +36,5 @@ copilot.setup {
   },
 }
 
-local opts = { noremap = true, silent = true }
+local opts = { noremap = true, silent = false }
 vim.api.nvim_set_keymap("n", "<c-s>", "<cmd>lua require('copilot.suggestion').toggle_auto_trigger()<CR>", opts)

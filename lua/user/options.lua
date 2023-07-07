@@ -21,6 +21,10 @@ lvim.builtin.breadcrumbs.active = true
 lvim.builtin.dap.active = true
 lvim.keys.term_mode = { ["<C-l>"] = false }
 
+lvim.format_on_save = {
+  enabled = true,
+  timeout = 1000,
+}
 
 -- lvim.builtin.cmp.formatting = {
 --     format = require("tailwindcss-colorizer-cmp").formatter
@@ -69,7 +73,7 @@ local options = {
   sidescrolloff = 8,
   guifont = "monospace:h17", -- the font used in graphical neovim applications
   title = true,
-  titleold = vim.split(os.getenv("SHELL") or "", "/")[3] ,
+  titleold = vim.split(os.getenv "SHELL" or "", "/")[3],
   -- colorcolumn = "80",
   -- colorcolumn = "120",
 }
@@ -98,4 +102,3 @@ vim.filetype.add {
     conf = "dosini",
   },
 }
-
