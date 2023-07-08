@@ -82,5 +82,7 @@ local opts = { noremap = true, silent = true }
 local keymap = vim.api.nvim_set_keymap
 
 keymap("n", "<m-r>", ":silent only | Jaq<cr>", opts)
-return M
 
+lvim.builtin.which_key.mappings["r"] = { "<cmd>Jaq<cr>", "Quick Run" }
+
+return M

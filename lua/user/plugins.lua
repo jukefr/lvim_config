@@ -184,4 +184,15 @@ lvim.plugins = {
       }
     end,
   },
+  {
+    "renerocksai/telekasten.nvim",
+    dependencies = {
+      "nvim-telescope/telescope.nvim",
+      "renerocksai/calendar-vim",
+      "nvim-telescope/telescope-media-files.nvim",
+    },
+  },
+  {
+    "nvim-telescope/telescope-symbols.nvim",
+  },
 }

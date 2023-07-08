@@ -68,7 +68,7 @@ local options = {
   relativenumber = true, -- set relative numbered lines
   numberwidth = 4, -- set number column width to 2 {default 4}
   signcolumn = "yes", -- always show the sign column, otherwise it would shift the text each time
-  wrap = false, -- display lines as one long line
+  wrap = true, -- display lines as one long line
   scrolloff = 0,
   sidescrolloff = 8,
   guifont = "monospace:h17", -- the font used in graphical neovim applications
@@ -102,3 +102,20 @@ vim.filetype.add {
     conf = "dosini",
   },
 }
+
+lvim.builtin.which_key.mappings["o"] = {
+  name = "Options",
+  c = { "<cmd>lua lvim.builtin.cmp.active = false<cr>", "Completion off" },
+  C = { "<cmd>lua lvim.builtin.cmp.active = true<cr>", "Completion on" },
+  w = { '<cmd>lua require("user.functions").toggle_option("wrap")<cr>', "Wrap" },
+  r = { '<cmd>lua require("user.functions").toggle_option("relativenumber")<cr>', "Relative" },
+  l = { '<cmd>lua require("user.functions").toggle_option("cursorline")<cr>', "Cursorline" },
+  s = { '<cmd>lua require("user.functions").toggle_option("spell")<cr>', "Spell" },
+  t = { '<cmd>lua require("user.functions").toggle_tabline()<cr>', "Tabline" },
+  z = { '<cmd>lua require("zen-mode").toggle()<cr>', "Zen-Mode" },
+}
+
+lvim.builtin.which_key.mappings[","] =
+  { "<cmd>lua require'telescope.builtin'.symbols{ sources = {'emoji'} }<cr>", "Emoji Picker" }
+
+lvim.builtin.which_key.mappings["v"] = { "<cmd>vsplit<cr>", "Vertical Split" }
