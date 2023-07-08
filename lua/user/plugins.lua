@@ -115,7 +115,7 @@ lvim.plugins = {
   "MunifTanjim/nui.nvim",
   "Bryley/neoai.nvim",
   "mfussenegger/nvim-dap-python",
-  "nvim-neotest/neotest",
+  -- "nvim-neotest/neotest",
   "nvim-neotest/neotest-python",
   {
     "hrsh7th/cmp-emoji",
@@ -146,6 +146,42 @@ lvim.plugins = {
     "RaafatTurki/hex.nvim",
     config = function()
       require("hex").setup()
+    end,
+  },
+  {
+    "nvim-neotest/neotest",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-treesitter/nvim-treesitter",
+      "antoinemadec/FixCursorHold.nvim",
+      "haydenmeade/neotest-jest",
+      "thenbe/neotest-playwright",
+      "MarkEmmons/neotest-deno",
+      "rouge8/neotest-rust",
+      -- "nvim-neotest/neotest-plenary",
+    },
+    config = function()
+      require("neotest").setup {
+        adapters = {
+          require "neotest-jest" {
+            jestCommand = "npm test --",
+            jestConfigFile = "custom.jest.config.ts",
+            env = { CI = true },
+            cwd = function(path)
+              return vim.fn.getcwd()
+            end,
+          },
+          require("neotest-playwright").adapter {
+            options = {
+              persist_project_selection = false,
+              enable_dynamic_test_discovery = false,
+            },
+          },
+          require "neotest-deno",
+          require "neotest-rust",
+          -- require "neotest-plenary",
+        },
+      }
     end,
   },
 }
