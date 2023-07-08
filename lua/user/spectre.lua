@@ -134,9 +134,7 @@ spectre.setup {
   is_insert_mode = false, -- start open panel on is_insert_mode
 }
 
-lvim.builtin.which_key.mappings["R"] = {
-  name = "Replace",
-  r = { "<cmd>lua require('spectre').open()<cr>", "Replace" },
-  w = { "<cmd>lua require('spectre').open_visual({select_word=true})<cr>", "Replace Word" },
-  f = { "<cmd>lua require('spectre').open_file_search()<cr>", "Replace Buffer" },
+lvim.builtin.which_key.mappings["sR"] = {
+  "<cmd>lua require('spectre').open_visual({select_word=true})<cr>",
+  "Replace",
 }
