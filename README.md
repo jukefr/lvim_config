@@ -1,90 +1,27 @@
-# My LunarVim Config
+# lvim_config
+
+Personal LunarVim and Neovim Lua configuration with modular plugins, keymaps, LSP setups (JavaScript/TypeScript and Rust), Treesitter, Telescope, Neogit, and Lualine.
 
 ![Neovim](https://img.shields.io/badge/Neovim-57A143?style=flat-square&logo=neovim&logoColor=white)
 ![Lua](https://img.shields.io/badge/Lua-2C2D72?style=flat-square&logo=lua&logoColor=white)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/cmoswipe)
 
-## Get healthy
+## Layout
 
-Open `nvim` and enter the following:
+- [`config.lua`](./config.lua) entrypoint loading active modules from `lua/user/`
+- [`lua/user/`](./lua/user) plugins, options, keymaps, LSP configs (`js-ts`, `rust`), Telescope, Treesitter, Lualine, and UI tweaks
+- [`ftplugin/`](./ftplugin) and [`after/`](./after) filetype overrides
 
-```
-:checkhealth
-```
+## Installation
 
-You'll probably notice you don't have support for copy/paste also that python and node haven't been setup
+Back up your existing LunarVim config, then clone into `~/.config/lvim`:
 
-So let's fix that
-
-First we'll fix copy/paste
-
-- On mac `pbcopy` should be builtin
-
-- On Ubuntu
-
-  ```sh
-  sudo apt install xsel
-  ```
-
-- On Arch Linux
-
-  ```sh
-  sudo pacman -S xsel
-  ```
-
-Next we need to install python support (node is optional)
-
-- Neovim python support
-
-  ```sh
-  pip install pynvim
-  ```
-
-- Neovim node support
-
-  ```sh
-  npm i -g neovim
-  ```
-
-## Fonts
-
-- [A nerd font](https://github.com/ryanoasis/nerd-fonts)
-
-- [codicon](https://github.com/microsoft/vscode-codicons/raw/main/dist/codicon.ttf)
-- [An emoji font](https://github.com/googlefonts/noto-emoji/blob/main/fonts/NotoColorEmoji.ttf)
-
-After moving fonts to `~/.local/share/fonts/`
-
-Run: `$ fc-cache -f -v`
-
-**NOTE:** (If you are seeing boxes without icons, try changing this line from `false` to `true`: [link](https://github.com/ChristianChiarulli/nvim/blob/ac41efa237caf3a498077df19a3f31ca4b35caf3/lua/user/icons.lua#L5))
-
-## Java Debugging and Testing
-
-```sh
-git clone git@github.com:microsoft/java-debug.git
-cd java-debug/
-./mvnw clean install
+```bash
+git clone https://github.com/jukefr/lvim_config.git ~/.config/lvim
 ```
 
-```sh
-git clone git@github.com:microsoft/vscode-java-test.git
-cd vscode-java-test
-npm install
-npm run build-plugin
-```
+Open `lvim` and run `:checkhealth` to verify dependencies (LSP servers, linters, and formatters).
 
-## Install latest rust-analyzer binary
+## Credits
 
-```sh
-$ mkdir -p ~/.local/bin
-$ curl -L https://github.com/rust-analyzer/rust-analyzer/releases/latest/download/rust-analyzer-x86_64-unknown-linux-gnu.gz | gunzip -c - > ~/.local/bin/rust-analyzer
-$ chmod +x ~/.local/bin/rust-analyzer
-```
-
-## TODO
-
-- use codicons (update codicons)
-- fix border
-- darken border around cmp
-- hl groups for noice
+Adapted from [LunarVim/starter.lvim](https://github.com/LunarVim/starter.lvim) and Christian Chiarulli's LunarVim configuration.
